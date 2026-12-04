@@ -1,6 +1,6 @@
 #!/bin/zsh
 # Finder Quick Action: send the selected files/folders to LocalSend.
-# - If LocalSend is not installed, offer to install it.
+# - If LocalSend is not installed, point the user to its download page.
 # - If LocalSend is not running, start it and wait until it is ready.
 # - Then hand the files to LocalSend, which shows them on its Send screen.
 
@@ -29,40 +29,13 @@ is_ready() {
   nc -z 127.0.0.1 $LOCALSEND_PORT 2>/dev/null
 }
 
-# Quick Actions run with a minimal PATH, so look in Homebrew's usual places
-# (Apple Silicon and Intel Macs).
-find_brew() {
-  for brew in /opt/homebrew/bin/brew /usr/local/bin/brew; do
-    if [[ -x $brew ]]; then
-      echo $brew
-      return
-    fi
-  done
-}
-
+# The user installs LocalSend themselves; we only point them to the download page.
 offer_install() {
-  answer=$(osascript -e 'button returned of (display dialog "LocalSend is not installed. Install it now?" with title "Share via LocalSend" buttons {"Cancel", "Open Website", "Install"} default button "Install" with icon caution)' 2>/dev/null)
+  answer=$(osascript -e 'button returned of (display dialog "LocalSend is not installed. Install it, then try again." with title "Share via LocalSend" buttons {"Cancel", "Open Download Page"} default button "Open Download Page" with icon caution)' 2>/dev/null)
 
-  case "$answer" in
-    "Install")
-      brew=$(find_brew)
-      if [[ -n $brew ]]; then
-        notify "Installing LocalSend…"
-        if $brew install --cask localsend; then
-          notify "LocalSend installed. Right-click your files again to share them."
-        else
-          notify "Install failed. Opening the download page."
-          open "$DOWNLOAD_URL"
-        fi
-      else
-        # No Homebrew: let the user download it themselves.
-        open "$DOWNLOAD_URL"
-      fi
-      ;;
-    "Open Website")
-      open "$DOWNLOAD_URL"
-      ;;
-  esac
+  if [[ "$answer" == "Open Download Page" ]]; then
+    open "$DOWNLOAD_URL"
+  fi
 
   # Update the Finder menu label to match the new state.
   "$HERE/update-menu.sh"

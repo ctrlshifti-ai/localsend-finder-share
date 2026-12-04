@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Uninstaller window layout. build.sh fills in __VERSION__. -->
+<installer-gui-script minSpecVersion="2">
+    <title>Uninstall LocalSend Finder Share</title>
+    <welcome file="welcome.html"/>
+    <options customize="never" require-scripts="false" hostArchitectures="arm64,x86_64"/>
+    <domains enable_localSystem="true"/>
+    <choices-outline>
+        <line choice="main"/>
+    </choices-outline>
+    <choice id="main" visible="false">
+        <pkg-ref id="io.github.ctrlshifti-ai.localsend-finder-share.uninstall"/>
+    </choice>
+    <pkg-ref id="io.github.ctrlshifti-ai.localsend-finder-share.uninstall" version="__VERSION__">uninstall-component.pkg</pkg-ref>
+</installer-gui-script>

@@ -1,0 +1,26 @@
+#!/bin/zsh
+# Runs as root when the uninstaller "installs". It removes the Quick Action
+# from the logged-in user, then the shared files and the install record.
+# LocalSend itself is left alone.
+
+FILES="/Library/Application Support/LocalSend Finder Share"
+AGENT_LABEL="com.localsend-finder-share.update-menu"
+INSTALL_ID="io.github.ctrlshifti-ai.localsend-finder-share"
+
+user=$(stat -f %Su /dev/console)
+if [[ -n $user && $user != root && $user != loginwindow ]]; then
+  uid=$(id -u "$user")
+  home=$(dscl . -read "/Users/$user" NFSHomeDirectory | sed 's/^NFSHomeDirectory: //')
+
+  launchctl bootout "gui/$uid/$AGENT_LABEL" 2>/dev/null
+  rm -f "$home/Library/LaunchAgents/$AGENT_LABEL.plist"
+  rm -rf "$home/Library/Services/Share via LocalSend.workflow"
+  rm -rf "$home/Library/Application Support/LocalSend Quick Action"
+
+  # Refresh the user's Services menu so the option disappears.
+  launchctl asuser "$uid" sudo -H -u "$user" /System/Library/CoreServices/pbs -update
+fi
+
+rm -rf "$FILES"
+pkgutil --forget "$INSTALL_ID" 2>/dev/null
+exit 0

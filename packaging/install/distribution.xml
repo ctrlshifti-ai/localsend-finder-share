@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Installer window layout. build.sh fills in __VERSION__. -->
+<installer-gui-script minSpecVersion="2">
+    <title>LocalSend Finder Share</title>
+    <welcome file="welcome.html"/>
+    <license file="LICENSE.txt"/>
+    <options customize="never" require-scripts="false" hostArchitectures="arm64,x86_64"/>
+    <domains enable_localSystem="true"/>
+    <choices-outline>
+        <line choice="main"/>
+    </choices-outline>
+    <choice id="main" visible="false">
+        <pkg-ref id="io.github.ctrlshifti-ai.localsend-finder-share"/>
+    </choice>
+    <pkg-ref id="io.github.ctrlshifti-ai.localsend-finder-share" version="__VERSION__">install-component.pkg</pkg-ref>
+</installer-gui-script>

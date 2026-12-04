@@ -1,0 +1,16 @@
+#!/bin/zsh
+# Runs as root after the installer copies the files into $FILES.
+# Quick Actions and LaunchAgents belong to each user, so finish the setup
+# as the user who is logged in.
+
+FILES="/Library/Application Support/LocalSend Finder Share"
+
+user=$(stat -f %Su /dev/console)
+if [[ -z $user || $user == root || $user == loginwindow ]]; then
+  echo "No user is logged in; skipping per-user setup."
+  exit 0
+fi
+uid=$(id -u "$user")
+
+# -H gives the user's own HOME, so files land in their Library.
+launchctl asuser "$uid" sudo -H -u "$user" "$FILES/setup-user.sh"
