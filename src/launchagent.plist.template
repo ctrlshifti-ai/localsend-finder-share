@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- install.sh replaces __HOME__ with the user's home folder. -->
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.localsend-finder-share.update-menu</string>
+	<!-- Keeps the Finder menu label in step with whether LocalSend is installed -->
+	<key>ProgramArguments</key>
+	<array>
+		<string>__HOME__/Library/Application Support/LocalSend Quick Action/update-menu.sh</string>
+	</array>
+	<key>WatchPaths</key>
+	<array>
+		<string>/Applications</string>
+		<string>__HOME__/Applications</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+</dict>
+</plist>
